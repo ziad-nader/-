@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السلة - EG-Trend</title>
+    <link rel="stylesheet" href="tshirts.css">
+    <style>
+        .cart-item {
+            display: flex; align-items: center; width: 100%; max-width: 500px;
+            border: 1px solid #ddd; padding: 15px; border-radius: 12px;
+            background: #fff; direction: rtl; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 10px;
+        }
+        .success-card {
+            background: #fff; max-width: 400px; margin: 0 auto;
+            padding: 40px; border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15); border: 2px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">EG-Trend 👕</div>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="tshirts.html">تيشرتات</a>
+            <a href="sports.html">ملابس رياضية</a>
+            <a href="formal.html">بدل وكلاسيك</a>
+            <a href="shoes.html">أحذية</a>
+            <a href="pants.html">بناطيل واكسسوارات</a>
+            <a href="offers.html">العروض 🔥</a>
+            <a href="cart.html">🛒 السلة (0)</a>
+            <script src="script.js"></script>
+            <a href="about.html">من نحن</a
+
+        </nav>
+    </header>
+
+    <div id="cart-main-section">
+        <h2 style="text-align:center; margin:20px 0;">محتويات السلة</h2>
+        <div id="items-list-display" style="display:flex; flex-direction:column; align-items:center; padding:10px;">
+            </div>
+        
+        <div id="summary-section" style="display:none; max-width:500px; margin:20px auto; padding:20px; border-top:2px solid #333; text-align:center;">
+            <h3>الإجمالي: <span id="total-price-val" style="color:red;">0</span> ج.م</h3>
+            <div style="background:#f9f9f9; padding:15px; border-radius:10px; margin:15px 0; text-align:right;">
+                <p style="font-weight:bold;">طريقة الدفع:</p>
+                <input type="radio" name="p-method" checked> كاش عند الاستلام <br>
+                <input type="radio" name="p-method"> فيزا
+            </div>
+            <button onclick="showStep2()" style="background:#27ae60; color:white; width:100%; padding:15px; border:none; border-radius:5px; cursor:pointer; font-weight:bold; font-size:18px;">إتمام عملية الشراء</button>
+        </div>
+    </div>
+
+    <div id="form-section" style="display:none; max-width:450px; margin:40px auto; padding:25px; border:1px solid #ddd; border-radius:10px; background:#fff; text-align:right;">
+        <h3 style="text-align:center; margin-bottom:20px;">بيانات التواصل</h3>
+        <label>الاسم بالكامل:</label>
+        <input type="text" id="user-name-in" style="width:100%; padding:12px; margin:10px 0 20px; border:1px solid #ccc; border-radius:5px;">
+        <label>رقم الموبايل:</label>
+        <input type="tel" id="user-phone-in" style="width:100%; padding:12px; margin:10px 0 20px; border:1px solid #ccc; border-radius:5px;">
+        <button onclick="showStep3()" style="background:#27ae60; color:white; width:100%; padding:15px; border:none; border-radius:5px; font-weight:bold; cursor:pointer; font-size:18px;">تأكيد وطلب الشراء</button>
+    </div>
+
+    <div id="success-section" style="display:none; text-align:center; padding:80px 20px; direction:rtl;">
+        <div class="success-card">
+            <div style="font-size:70px; margin-bottom:10px;">✅</div>
+            <h2 style="color:#333; margin-bottom: 15px;">تمت العملية بنجاح!</h2>
+            <p style="color:#666; font-size: 18px; margin-bottom: 25px;">شكراً لشرائك من EG-Trend. سنتواصل معك قريباً.</p>
+            <a href="index.html" style="display:inline-block; background:red; color:white; padding:12px 35px; text-decoration:none; border-radius:8px; font-weight:bold;">العودة للمتجر</a>
+        </div>
+    </div>
+
+    <script>
+        function initCart() {
+            const list = document.getElementById('items-list-display');
+            const summary = document.getElementById('summary-section');
+            const totalTxt = document.getElementById('total-price-val');
+            const headerLink = document.getElementById('cart-link-header');
+
+            let data = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if(headerLink) headerLink.innerText = `🛒 السلة (${data.length})`;
+
+            if(data.length === 0) {
+                list.innerHTML = '<p style="font-size:20px;">السلة فارغة</p><a href="index.html" style="background:red; color:white; padding:10px 25px; text-decoration:none; border-radius:5px; margin-top:15px; display:inline-block;">اذهب للتسوق</a>';
+                summary.style.display = 'none';
+                return;
+            }
+
+            summary.style.display = 'block';
+            list.innerHTML = '';
+            let total = 0;
+
+            data.forEach((item, index) => {
+                let p = parseInt(String(item.price).replace(/[^0-9]/g, '')) || 0;
+                total += p;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+                        <div style="flex:1; margin:0 15px; text-align:right;">
+                            <h4 style="margin:0;">${item.name}</h4>
+                            <p style="margin:5px 0; color:red; font-weight:bold;">${p} ج.م</p>
+                        </div>
+                        <button onclick="removeThis(${index})" style="background:none; color:red; border:1px solid red; padding:5px 10px; border-radius:5px; cursor:pointer;">حذف</button>
+                    </div>`;
+            });
+            totalTxt.innerText = total.toLocaleString();
+        }
+
+        function removeThis(i) {
+            let data = JSON.parse(localStorage.getItem('cart')) || [];
+            data.splice(i, 1);
+            localStorage.setItem('cart', JSON.stringify(data));
+            initCart();
+        }
+
+        function showStep2() {
+            document.getElementById('cart-main-section').style.display = 'none';
+            document.getElementById('form-section').style.display = 'block';
+        }
+
+        function showStep3() {
+            const n = document.getElementById('user-name-in').value;
+            const p = document.getElementById('user-phone-in').value;
+            if(!n || !p) { alert("أدخل البيانات"); return; }
+            
+            localStorage.removeItem('cart');
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('success-section').style.display = 'block';
+            document.getElementById('cart-link-header').innerText = "🛒 السلة (0)";
+        }
+
+        window.onload = initCart;
+    </script>
+</body>
+</html>

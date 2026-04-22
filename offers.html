@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أقوى العروض - EG-Trend</title>
+    <link rel="stylesheet" href="tshirts.css">
+    <style>
+        .promo-banner {
+            background: linear-gradient(45deg, #ff0000, #b30000);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        .timer-display {
+            font-size: 30px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .timer-unit {
+            background: rgba(0,0,0,0.3);
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 10px;
+        }
+        .discount-tag {
+            background: #27ae60;
+            color: white;
+            padding: 5px;
+            border-radius: 5px;
+            font-size: 14px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">EG-Trend 👕</div>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="tshirts.html">تيشرتات</a>
+            <a href="sports.html">ملابس رياضية</a>
+            <a href="formal.html">بدل وكلاسيك</a>
+            <a href="shoes.html">أحذية</a>
+            <a href="pants.html">بناطيل واكسسوارات</a>
+            <a href="offers.html">العروض 🔥</a>
+            <a href="cart.html">🛒 السلة (0)</a>
+            <script src="script.js"></script>
+            <a href="about.html">من نحن</a
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="promo-banner">
+            <h2>🔥 عروض لفترة محدودة 🔥</h2>
+            <p>الحق الخصومات قبل ما الوقت يخلص!</p>
+            <div class="timer-display">
+                <div class="timer-unit"><span id="hours">24</span>س</div>
+                <div class="timer-unit"><span id="minutes">00</span>د</div>
+                <div class="timer-unit"><span id="seconds">00</span>ث</div>
+            </div>
+        </div>
+
+        <div class="product-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            
+            <div class="product-card" style="position: relative; border: 1px solid #ddd; padding: 15px; border-radius: 10px; text-align: center;">
+                <span class="discount-tag">خصم 30%</span>
+                <img src="images/tshirt1.jpg" style="width: 100%; border-radius: 8px;">
+                <h3>تيشرت قطن أوفر سايز</h3>
+                <p><span class="old-price">450 ج.م</span> <span class="price" style="color: red; font-weight: bold;">315 ج.م</span></p>
+                <button class="add-btn" style="background: black; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">اضافه الي السله</button>
+            </div>
+
+            <div class="product-card" style="position: relative; border: 1px solid #ddd; padding: 15px; border-radius: 10px; text-align: center;">
+                <span class="discount-tag">خصم 50%</span>
+                <img src="images/pants1.jpg" style="width: 100%; border-radius: 8px;">
+                <h3>بنطلون جينز ليكرا</h3>
+                <p><span class="old-price">600 ج.م</span> <span class="price" style="color: red; font-weight: bold;">300 ج.م</span></p>
+                <button class="add-btn" style="background: black; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">اضافه الي السله</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function startTimer() {
+            let totalSeconds = 24 * 60 * 60;
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            setInterval(() => {
+                totalSeconds--;
+                let h = Math.floor(totalSeconds / 3600);
+                let m = Math.floor((totalSeconds % 3600) / 60);
+                let s = totalSeconds % 60;
+
+                hoursEl.innerText = h < 10 ? '0' + h : h;
+                minutesEl.innerText = m < 10 ? '0' + m : m;
+                secondsEl.innerText = s < 10 ? '0' + s : s;
+
+                if (totalSeconds <= 0) totalSeconds = 24 * 60 * 60; // يعيد نفسه
+            }, 1000);
+        }
+
+        startTimer();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
